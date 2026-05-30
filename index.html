@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush Singh Bhadauria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c0b09;
+  --paper: #f0ece3;
+  --warm: #e8e0d0;
+  --rust: #c8441a;
+  --rust-dim: #7a2910;
+  --tan: #b8a07a;
+  --tan-light: #d4c4a0;
+  --text-dark: #1a1714;
+  --text-mid: #4a4540;
+  --text-light: #8a8070;
+  --rule: #c8c0b0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--text-dark);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--rust);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid var(--rust);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.12s ease;
+  opacity: 0.5;
+}
+body:hover .cursor { opacity: 1; }
+a:hover ~ .cursor, button:hover ~ .cursor { width: 14px; height: 14px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 3.5rem;
+}
+.nav-wordmark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--rust); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: none; background: none; border: none; padding: 4px;
+}
+.hamburger span { display: block; width: 22px; height: 1px; background: var(--ink); }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.hero-left {
+  padding: 10rem 3.5rem 4rem;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-issue {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-issue::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 10vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin-bottom: 2.5rem;
+}
+
+.hero-name .line2 {
+  display: block;
+  color: var(--rust);
+  padding-left: 2rem;
+}
+
+.hero-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 3rem;
+}
+
+.hero-role-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+.hero-role-item::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--rust);
+  flex-shrink: 0;
+}
+
+.hero-location {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10rem 3.5rem 4rem;
+  background: var(--warm);
+  position: relative;
+}
+
+/* Big background letter */
+.hero-bg-letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28rem;
+  color: rgba(0,0,0,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-summary {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--text-mid);
+  margin-bottom: 2.5rem;
+  max-width: 380px;
+  position: relative;
+  z-index: 1;
+}
+.hero-summary strong {
+  font-weight: 400;
+  color: var(--text-dark);
+  font-style: italic;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  text-decoration: none;
+  display: inline-block;
+  cursor: none;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-solid:hover {
+  background: var(--rust);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--rule);
+}
+.btn-ghost:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+/* STATUS TICKER */
+.status-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+.status-ticker {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.status-ticker span { color: var(--rust); margin: 0 1.5rem; }
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============ SECTION BASE ============ */
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7rem 3.5rem;
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 5rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.5rem;
+}
+.section-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 700;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* ============ ABOUT ============ */
+.about-section { background: var(--paper); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.about-portrait {
+  position: relative;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--warm);
+  overflow: hidden;
+}
+
+/* Decorative frame offset */
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: -10px -10px 10px 10px;
+  border: 1px solid var(--tan);
+  z-index: -1;
+}
+
+.portrait-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-caption {
+  margin-top: 1.5rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.about-text h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+.about-text h3 em {
+  font-style: italic;
+  color: var(--rust);
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.2rem;
+}
+
+.about-para {
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  margin-bottom: 1.5rem;
+  line-height: 1.85;
+}
+.about-para strong {
+  color: var(--text-dark);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: 3rem;
+  border: 1px solid var(--rule);
+}
+.fact-item {
+  padding: 1.2rem 1.5rem;
+  background: var(--warm);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.fact-item:nth-child(even) { border-right: none; }
+.fact-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.3rem;
+}
+.fact-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: var(--rust);
+}
+
+/* ============ SKILLS ============ */
+.skills-section { background: var(--ink); }
+.skills-section .section-header { border-color: rgba(255,255,255,0.1); }
+.skills-section .section-num { color: var(--rust); }
+.skills-section .section-title { color: var(--paper); }
+
+.profile-toggle-wrap {
+  display: flex;
+  gap: 0;
+  margin-bottom: 4rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  width: fit-content;
+}
+.ptoggle {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: none;
+  background:var(--ink);
+  color: rgba(255,255,255,0.35);
+  cursor: none;
+  transition: all 0.2s;
+  position: relative;
+}
+.ptoggle + .ptoggle { border-left: 1px solid rgba(255,255,255,0.12); }
+.ptoggle.active {
+  background: var(--rust);
+  color: var(--paper);
+}
+
+.skills-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.skill-col {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.skill-col:last-child { border-right: none; }
+
+.skill-col-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.skill-list li {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.05rem;
+  color: rgba(240,236,227,0.7);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.skill-list li::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--tan);
+  flex-shrink: 0;
+}
+
+.profile-pane { display: none; }
+.profile-pane.active { display: block; }
+
+/* ============ EXPERIENCE ============ */
+.experience-section { background: var(--paper); }
+
+.exp-timeline { display: flex; flex-direction: column; }
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.exp-row:first-child { border-top: 1px solid var(--rule); }
+
+.exp-meta {
+  padding: 3rem 2rem 3rem 0;
+  border-right: 1px solid var(--rule);
+}
+
+.exp-period-txt {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.exp-co {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.exp-loc {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+.exp-body {
+  padding: 3rem 0 3rem 3rem;
+}
+.exp-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+.exp-blist { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.exp-blist li {
+  font-size: 1rem;
+  color: var(--text-mid);
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.7;
+}
+.exp-blist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 1px;
+  background: var(--rust);
+}
+
+.exp-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(200,68,26,0.08);
+  border: 1px solid rgba(200,68,26,0.2);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+/* ============ PROJECTS ============ */
+.projects-section { background: var(--warm); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+.proj-card {
+  padding: 2.5rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s;
+}
+.proj-card:hover { background: var(--paper); }
+.proj-card:nth-child(even) { border-right: none; }
+.proj-card:nth-last-child(-n+2) { border-bottom: none; }
+
+.proj-num-big {
+  position: absolute;
+  top: -0.5rem;
+  right: 1rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 7rem;
+  color: rgba(0,0,0,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.proj-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+.tech-chip {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--rule);
+  color: var(--text-mid);
+  font-weight: 500;
+  background: rgba(255,255,255,0.5);
+}
+.tech-chip.hi {
+  border-color: rgba(200,68,26,0.3);
+  color: var(--rust);
+  background: rgba(200,68,26,0.05);
+}
+
+.proj-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+
+.proj-desc {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+
+.proj-stat {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 700;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+/* ============ ACHIEVEMENTS ============ */
+.ach-section { background: var(--ink); }
+.ach-section .section-title { color: var(--paper); }
+.ach-section .section-num { color: var(--rust); }
+.ach-section .section-header { border-color: rgba(255,255,255,0.1); }
+
+.ach-list { display: flex; flex-direction: column; }
+.ach-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.2s;
+}
+.ach-item:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+.ach-item:hover { background: rgba(255,255,255,0.02); }
+
+.ach-num-col {
+  padding: 2rem 2rem 2rem 0;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ach-num-txt {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: rgba(200,68,26,0.3);
+  line-height: 1;
+}
+
+.ach-content { padding: 2rem 0 2rem 2.5rem; }
+.ach-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--paper);
+  margin-bottom: 0.4rem;
+}
+.ach-desc {
+  font-size: 0.95rem;
+  color: rgba(240,236,227,0.5);
+  font-style: italic;
+}
+
+/* ============ CONTACT ============ */
+.contact-section { background: var(--paper); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+.contact-left {
+  padding: 4rem;
+  border-right: 1px solid var(--rule);
+}
+.contact-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+.contact-big em {
+  display: block;
+  color: var(--rust);
+  font-style: normal;
+}
+.contact-sub {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  max-width: 340px;
+  font-style: italic;
+}
+
+.contact-right {
+  padding: 4rem;
+  background: var(--warm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.clink {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  cursor: none;
+}
+.clink:first-child { border-top: 1px solid var(--rule); }
+.clink:hover { color: var(--rust); padding-left: 0.5rem; }
+.clink:hover .clink-arrow { opacity: 1; transform: translateX(0); }
+
+.clink-icon {
+  width: 36px; height: 36px;
+  border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: var(--paper);
+}
+.clink-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: 1;
+}
+.clink-value {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-mid);
+}
+.clink-arrow {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.2s;
+  color: var(--rust);
+}
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  padding: 2rem 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+footer p {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240,236,227,0.3);
+}
+.footer-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--paper);
+}
+
+/* FADE IN */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.in { opacity: 1; transform: none; }
+
+/* MOBILE */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--ink); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; z-index: 400; }
+  .nav-links.open { display: flex; }
+  .nav-links.open a { color: var(--paper); font-size: 1rem; }
+  .hamburger { display: flex; z-index: 600; position: relative; }
+
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-left { padding: 8rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--rule); }
+  .hero-right { padding: 3rem 1.5rem 4rem; }
+  .hero-name { font-size: clamp(3.5rem, 14vw, 5rem); }
+
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .portrait-frame { max-width: 280px; margin: 0 auto; }
+
+  .section-wrap { padding: 5rem 1.5rem; }
+
+  .skills-cols { grid-template-columns: 1fr; }
+  .skill-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  .exp-row { grid-template-columns: 1fr; }
+  .exp-meta { border-right: none; border-bottom: 1px solid var(--rule); padding: 1.5rem 0; }
+  .exp-body { padding: 1.5rem 0 2rem; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+  .proj-card { border-right: none; border-bottom: 1px solid var(--rule); }
+  .proj-card:last-child { border-bottom: none; }
+
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 3rem 1.5rem; }
+  .contact-right { padding: 3rem 1.5rem; }
+
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+
+  .profile-toggle-wrap { width: 100%; }
+  .ptoggle { flex: 1; text-align: center; }
+
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+nav.dark-nav .nav-wordmark,
+nav.dark-nav .nav-links a {
+  color: var(--paper);
+}
+
+nav.dark-nav .hamburger span {
+  background: var(--paper);
+}
+
+.proj-github{
+  display:inline-block;
+  margin-top:1rem;
+  font-family:'Syne',sans-serif;
+  font-size:.65rem;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--rust);
+  text-decoration:none;
+  transition:.2s;
+}
+
+.proj-github:hover{
+  color:var(--ink);
+  transform:translateX(4px);
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-wordmark">ASB</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#skills" onclick="closeNav()">Skills</a></li>
+    <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+    <li><a href="#projects" onclick="closeNav()">Projects</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-issue">Portfolio &nbsp; 2026 &nbsp; New Delhi, India</div>
+        <h1 class="hero-name">
+          Ayush<br>Singh
+          <span class="line2">Bhadauria</span>
+        </h1>
+        <div class="hero-roles">
+          <div class="hero-role-item">GPU / CUDA Kernel Engineer</div>
+          <div class="hero-role-item">Full Stack Developer</div>
+          <div class="hero-role-item">ML Inference Specialist</div>
+        </div>
+        <div class="hero-location">Open to relocation globally</div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-bg-letter">A</div>
+        <p class="hero-summary">
+          I write <strong>CUDA kernels that make GPUs sweat</strong> and build web applications that actually ship. One year deep in production code - from attention mechanisms to automated lead pipelines.
+        </p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn btn-solid">View Work</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS TICKER -->
+<div class="status-bar">
+  <span class="status-ticker">
+    CUDA C++ &nbsp;<span>/</span>&nbsp; Flash Attention &nbsp;<span>/</span>&nbsp; PyTorch Extensions &nbsp;<span>/</span>&nbsp; React.js &nbsp;<span>/</span>&nbsp; Node.js &nbsp;<span>/</span>&nbsp; MongoDB &nbsp;<span>/</span>&nbsp; 40x GPU Speedup &nbsp;<span>/</span>&nbsp; Employee of the Quarter &nbsp;<span>/</span>&nbsp; Top 10 HACKCBS &nbsp;<span>/</span>&nbsp; B.Tech CSE 2025 &nbsp;<span>/</span>&nbsp; CUDA C++ &nbsp;<span>/</span>&nbsp; Flash Attention &nbsp;<span>/</span>&nbsp; PyTorch Extensions &nbsp;<span>/</span>&nbsp; React.js &nbsp;<span>/</span>&nbsp; Node.js &nbsp;<span>/</span>&nbsp; MongoDB &nbsp;<span>/</span>&nbsp; 40x GPU Speedup &nbsp;<span>/</span>&nbsp; Employee of the Quarter &nbsp;<span>/</span>&nbsp; Top 10 HACKCBS &nbsp;<span>/</span>&nbsp; B.Tech CSE 2025 &nbsp;<span>/</span>&nbsp;
+  </span>
+</div>
+
+<!-- ABOUT -->
+<div class="about-section" id="about">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">01 - About</div>
+      <div class="section-title">The Person</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-portrait reveal-left">
+        <div class="portrait-frame">
+          <!-- SVG Illustration -->
+          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" class="portrait-svg">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e8dfc8"/>
+                <stop offset="100%" stop-color="#d4c8a8"/>
+              </linearGradient>
+              <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c4b898"/>
+                <stop offset="100%" stop-color="#b4a880"/>
+              </linearGradient>
+              <linearGradient id="faceGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c8956c"/>
+                <stop offset="100%" stop-color="#a87040"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Wall -->
+            <rect width="300" height="400" fill="url(#wallGrad)"/>
+
+            <!-- Floor perspective -->
+            <polygon points="0,340 300,340 300,400 0,400" fill="url(#floorGrad)"/>
+            <line x1="0" y1="340" x2="300" y2="340" stroke="#b0a070" stroke-width="1"/>
+
+            <!-- Subtle grid on wall -->
+            <g opacity="0.06">
+              <line x1="0" y1="80" x2="300" y2="80" stroke="#8a7050" stroke-width="0.5"/>
+              <line x1="0" y1="160" x2="300" y2="160" stroke="#8a7050" stroke-width="0.5"/>
+              <line x1="0" y1="240" x2="300" y2="240" stroke="#8a7050" stroke-width="0.5"/>
+              <line x1="60" y1="0" x2="60" y2="340" stroke="#8a7050" stroke-width="0.5"/>
+              <line x1="120" y1="0" x2="120" y2="340" stroke="#8a7050" stroke-width="0.5"/>
+              <line x1="180" y1="0" x2="180" y2="340" stroke="#8a7050" stroke-width="0.5"/>
+              <line x1="240" y1="0" x2="240" y2="340" stroke="#8a7050" stroke-width="0.5"/>
+            </g>
+
+            <!-- Shadow under figure -->
+            <ellipse cx="150" cy="360" rx="55" ry="10" fill="rgba(0,0,0,0.12)"/>
+
+            <!-- Body / torso -->
+            <rect x="108" y="248" width="84" height="100" rx="6" fill="#1c1e2a"/>
+            <!-- Collar area -->
+            <polygon points="140,248 150,272 160,248 155,244 150,258 145,244" fill="#0e1018"/>
+            <!-- Shirt texture lines -->
+            <line x1="120" y1="265" x2="120" y2="340" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="130" y1="265" x2="130" y2="340" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+            <!-- Arms -->
+            <rect x="80" y="252" width="32" height="75" rx="14" fill="#1c1e2a"/>
+            <rect x="188" y="252" width="32" height="75" rx="14" fill="#1c1e2a"/>
+
+            <!-- Left hand -->
+            <ellipse cx="96" cy="330" rx="13" ry="9" fill="url(#faceGrad)"/>
+            <!-- Right hand holding coffee -->
+            <ellipse cx="204" cy="330" rx="13" ry="9" fill="url(#faceGrad)"/>
+            <!-- Coffee cup -->
+            <rect x="196" y="310" width="20" height="22" rx="3" fill="#f0ece3"/>
+            <rect x="198" y="314" width="16" height="3" rx="1" fill="#c8441a"/>
+            <path d="M216 316 Q224 316 224 320 Q224 324 216 324" fill="none" stroke="#c8c0b0" stroke-width="1.5"/>
+
+            <!-- Neck -->
+            <rect x="138" y="218" width="24" height="35" rx="5" fill="url(#faceGrad)"/>
+
+            <!-- Head -->
+            <ellipse cx="150" cy="188" rx="52" ry="58" fill="url(#faceGrad)"/>
+
+            <!-- Hair - natural dark -->
+            <ellipse cx="150" cy="138" rx="54" ry="24" fill="#110d08"/>
+            <rect x="96" y="138" width="108" height="28" fill="#110d08"/>
+            <ellipse cx="100" cy="168" rx="12" ry="22" fill="#110d08"/>
+            <ellipse cx="200" cy="168" rx="12" ry="22" fill="#110d08"/>
+            <!-- hair detail -->
+            <path d="M104 148 Q130 132 150 130 Q170 132 196 148" fill="none" stroke="#1a1208" stroke-width="2"/>
+
+            <!-- Ears -->
+            <ellipse cx="98" cy="190" rx="8" ry="12" fill="#b87040"/>
+            <ellipse cx="202" cy="190" rx="8" ry="12" fill="#b87040"/>
+
+            <!-- Eyes -->
+            <ellipse cx="135" cy="182" rx="10" ry="9" fill="white"/>
+            <ellipse cx="165" cy="182" rx="10" ry="9" fill="white"/>
+            <!-- Irises -->
+            <circle cx="136" cy="184" r="6" fill="#1a0f08"/>
+            <circle cx="166" cy="184" r="6" fill="#1a0f08"/>
+            <!-- Shine -->
+            <circle cx="138" cy="182" r="2" fill="white"/>
+            <circle cx="168" cy="182" r="2" fill="white"/>
+
+            <!-- Eyebrows - slightly arched, confident -->
+            <path d="M122 169 Q135 163 148 168" stroke="#1a1008" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M152 168 Q165 163 178 169" stroke="#1a1008" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Nose -->
+            <path d="M150 192 Q145 206 148 211 Q150 213 152 211 Q155 206 150 192" fill="#9a6030" opacity="0.4"/>
+            <ellipse cx="144" cy="212" rx="5" ry="4" fill="#9a6030" opacity="0.25"/>
+            <ellipse cx="156" cy="212" rx="5" ry="4" fill="#9a6030" opacity="0.25"/>
+
+            <!-- Smile - slight, natural -->
+            <path d="M138 224 Q150 234 162 224" stroke="#7a4020" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+            <!-- Subtle mustache -->
+            <path d="M142 218 Q150 222 158 218" stroke="#1a1008" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+            <!-- Glasses -->
+            <rect x="122" y="175" width="22" height="16" rx="4" fill="none" stroke="#1a1008" stroke-width="1.5" opacity="0.7"/>
+            <rect x="156" y="175" width="22" height="16" rx="4" fill="none" stroke="#1a1008" stroke-width="1.5" opacity="0.7"/>
+            <line x1="144" y1="183" x2="156" y2="183" stroke="#1a1008" stroke-width="1.2" opacity="0.6"/>
+            <line x1="100" y1="183" x2="122" y2="183" stroke="#1a1008" stroke-width="1.2" opacity="0.5"/>
+            <line x1="178" y1="183" x2="200" y2="183" stroke="#1a1008" stroke-width="1.2" opacity="0.5"/>
+
+            <!-- Rust accent patch on shirt -->
+            <rect x="108" y="270" width="18" height="18" rx="2" fill="#c8441a" opacity="0.15"/>
+
+            <!-- Laptop hint on floor -->
+            <rect x="60" y="338" width="80" height="5" rx="2" fill="#2a2d3a" opacity="0.6"/>
+            <rect x="58" y="342" width="84" height="2" rx="1" fill="#1a1d28" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="about-caption">Ayush Singh Bhadauria - New Delhi, 2026</div>
+      </div>
+
+      <div class="about-text reveal">
+        <h3>Builder.<br><em>Not just a coder.</em></h3>
+
+        <p class="about-para">
+          I am a Computer Science engineer from Maharishi Dayanand University who ended up doing two very different things exceptionally well - <strong>writing CUDA kernels that squeeze performance out of GPUs</strong> and building full-stack web applications that real users rely on.
+        </p>
+        <p class="about-para">
+          At Collegedunia, an ed-tech platform with over 3 million monthly users, I built affiliate websites, automated lead generation pipelines, and an email outreach system entirely from scratch. That work earned me <strong>Employee of the Quarter</strong> in my first year out of college.
+        </p>
+        <p class="about-para">
+          In parallel, I have been deep in GPU computing - implementing Flash Attention variants, custom PyTorch extensions with hand-written CUDA backward passes, and image processing pipelines achieving <strong>30–50x speedups</strong> over CPU baselines on 4K imagery.
+        </p>
+        <p class="about-para">
+          I am based in New Delhi and open to relocating anywhere for the right opportunity - whether that is in ML infrastructure, inference optimization, or full-stack engineering.
+        </p>
+
+        <div class="about-facts">
+          <div class="fact-item">
+            <div class="fact-label">Experience</div>
+            <div class="fact-value">1+ Year</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">GPU Speedup</div>
+            <div class="fact-value">Up to 50x</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Education</div>
+            <div class="fact-value">B.Tech CSE</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-label">Hackathon</div>
+            <div class="fact-value">Top 10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">02 - Skills</div>
+      <div class="section-title">The Stack</div>
+    </div>
+
+    <div class="profile-toggle-wrap">
+      <button class="ptoggle active" onclick="switchPane('gpu', this)">GPU / CUDA Engineer</button>
+      <button class="ptoggle" onclick="switchPane('fs', this)">Full Stack Developer</button>
+    </div>
+
+    <div class="profile-pane active" id="pane-gpu">
+      <div class="skills-cols reveal">
+        <div class="skill-col">
+          <div class="skill-col-label">CUDA / Kernels</div>
+          <ul class="skill-list">
+            <li>CUDA C++</li>
+            <li>nvcc Compiler</li>
+            <li>Shared Memory Tiling</li>
+            <li>Warp Shuffle Primitives</li>
+            <li>Float4 Vector Loads</li>
+            <li>Constant Memory</li>
+            <li>cudaEvent_t Timing</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-label">ML Kernels &amp; Frameworks</div>
+          <ul class="skill-list">
+            <li>Flash Attention</li>
+            <li>Online Softmax (Welford)</li>
+            <li>Tiled MatMul</li>
+            <li>PyTorch C++ Extensions</li>
+            <li>cuBLAS</li>
+            <li>TensorRT</li>
+            <li>Triton (learning)</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-label">Profiling &amp; Concepts</div>
+          <ul class="skill-list">
+            <li>Nsight Systems</li>
+            <li>GPU Memory Hierarchy</li>
+            <li>Warp Occupancy</li>
+            <li>Memory Coalescing</li>
+            <li>Operator Fusion</li>
+            <li>Register Pressure</li>
+            <li>Bank Conflict Analysis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-pane" id="pane-fs">
+      <div class="skills-cols reveal">
+        <div class="skill-col">
+          <div class="skill-col-label">Frontend</div>
+          <ul class="skill-list">
+            <li>React.js</li>
+            <li>JavaScript ES6+</li>
+            <li>HTML5 / CSS3</li>
+            <li>Tailwind CSS</li>
+            <li>WordPress</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-label">Backend &amp; Database</div>
+          <ul class="skill-list">
+            <li>Node.js</li>
+            <li>Express.js</li>
+            <li>REST APIs</li>
+            <li>JWT Authentication</li>
+            <li>MongoDB / Mongoose</li>
+            <li>MySQL</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-label">Tools &amp; Other</div>
+          <ul class="skill-list">
+            <li>Git / GitHub</li>
+            <li>Postman</li>
+            <li>Linux</li>
+            <li>Python</li>
+            <li>Google Apps Script</li>
+            <li>SEO Optimization</li>
+            <li>Prompt Engineering</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="experience-section" id="experience">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">03 - Experience</div>
+      <div class="section-title">The Work</div>
+    </div>
+
+    <div class="exp-timeline">
+      <div class="exp-row reveal">
+        <div class="exp-meta">
+          <div class="exp-period-txt">Feb 2025 - Present</div>
+          <div class="exp-co">Collegedunia</div>
+          <div class="exp-loc">Gurugram, India</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Frontend Developer</div>
+          <ul class="exp-blist">
+            <li>Built 8+ affiliate websites using React, WordPress, HTML/CSS and JavaScript supporting marketing campaigns and improving user conversion on a platform with 3M+ monthly users.</li>
+            <li>Developed an automated bulk email outreach system with dynamic personalization and a 6-stage follow-up sequence triggering every 48 hours - significantly increasing student engagement rates.</li>
+            <li>Built and maintained lead generation workflows including lead capture forms, CRM integrations, and automated data collection pipelines for student acquisition campaigns.</li>
+            <li>Collaborated with the affiliate marketing team to create SEO-friendly, responsive pages optimized for conversion and campaign performance.</li>
+            <li>Streamlined repetitive workflows by building reusable components and automation scripts, reducing manual effort across the team.</li>
+          </ul>
+          <div class="exp-award">Employee of the Quarter - 2026</div>
+        </div>
+      </div>
+
+      <div class="exp-row reveal">
+        <div class="exp-meta">
+          <div class="exp-period-txt">Dec 2023 - Jul 2024</div>
+          <div class="exp-co">SoftAge IT Ltd.</div>
+          <div class="exp-loc">Gurugram, India</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Prompt Engineer</div>
+          <ul class="exp-blist">
+            <li>Developed and optimized AI prompts for diverse use cases, improving response accuracy and relevance by 30%.</li>
+            <li>Collaborated with cross-functional teams to integrate prompt-based solutions into existing product workflows.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="projects-section" id="projects">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">04 - Projects</div>
+      <div class="section-title">The Build Log</div>
+    </div>
+
+    <div class="profile-toggle-wrap" style="margin-bottom:3rem;">
+      <button class="ptoggle active" onclick="switchPane2('gpup', this)">GPU / CUDA</button>
+      <button class="ptoggle" onclick="switchPane2('fsp', this)">Full Stack</button>
+    </div>
+
+    <div class="profile-pane active" id="pane-gpup">
+      <div class="projects-grid">
+        <div class="proj-card reveal">
+          <div class="proj-num-big">01</div>
+          <div class="proj-tech-row">
+            <span class="tech-chip hi">CUDA C++</span>
+            <span class="tech-chip">cuBLAS</span>
+            <span class="tech-chip">Nsight Systems</span>
+          </div>
+          <div class="proj-title">Custom MatMul vs cuBLAS</div>
+          <div class="proj-desc">Three CUDA matrix multiplication kernels - basic, shared-memory tiled (TILE=16), and double-buffered. Benchmarked from 64 to 2048 matrix sizes using cudaEvent_t timing with warmup iterations. Profiled on NVIDIA T4, reaching over 60% SM occupancy.</div>
+          <div class="proj-stat">1.2–2x faster than cuBLAS on shapes up to 256</div>
+                <a href="https://github.com/ghostayush/CUDA-MatrixMul-vs-cuBLAS"
+         target="_blank"
+         class="proj-github">
+        View GitHub →
+      </a>
+        </div>
+
+        <div class="proj-card reveal">
+          <div class="proj-num-big">02</div>
+          <div class="proj-tech-row">
+            <span class="tech-chip hi">CUDA C++</span>
+            <span class="tech-chip hi">PyTorch</span>
+            <span class="tech-chip">cuBLAS</span>
+          </div>
+          <div class="proj-title">Simplified Flash Attention</div>
+          <div class="proj-desc">Tiled attention kernel computing exact softmax(QK^T/d)V without materializing the N×N matrix - O(N) HBM memory vs naive O(N²). Welford-style online softmax with warp-shuffle reduction. Wrapped as a PyTorch extension with custom backward pass via saved logsumexp.</div>
+          <div class="proj-stat">2–5x speedup vs naive attention at seq_len=1024</div>
+                <a href="https://github.com/ghostayush/CUDA-Flash_Attention"
+         target="_blank"
+         class="proj-github">
+        View GitHub →
+      </a>
+        </div>
+
+        <div class="proj-card reveal">
+          <div class="proj-num-big">03</div>
+          <div class="proj-tech-row">
+            <span class="tech-chip hi">CUDA C++</span>
+            <span class="tech-chip">OpenCV</span>
+            <span class="tech-chip">Python</span>
+          </div>
+          <div class="proj-title">GPU Image Processing Pipeline</div>
+          <div class="proj-desc">Six CUDA kernels: RGB-to-grayscale, naive 2D Gaussian blur, separable filter, shared-memory tiled blur with halo regions, Sobel edge detection with and without shared memory. Constant memory for filter weights, profiled memory bandwidth utilization on 4K imagery.</div>
+          <div class="proj-stat">30–50x end-to-end speedup over CPU OpenCV on 4K</div>
+                <a href="https://github.com/ghostayush/CUDA-image-processing-pipeline"
+         target="_blank"
+         class="proj-github">
+        View GitHub →
+      </a>
+        </div>
+
+        <div class="proj-card reveal">
+          <div class="proj-num-big">04</div>
+          <div class="proj-tech-row">
+            <span class="tech-chip hi">CUDA C++</span>
+            <span class="tech-chip">pybind11</span>
+            <span class="tech-chip hi">PyTorch</span>
+          </div>
+          <div class="proj-title">Custom PyTorch CUDA Extension</div>
+          <div class="proj-desc">Fused Swish, Mish, and Bias+Swish activations with hand-written CUDA backward passes. Float4 vectorized kernel for 128-bit loads. Passed torch.autograd.gradcheck for all three operators. Published as a pip-installable package with fp16 support.</div>
+          <div class="proj-stat">25% fewer HBM round-trips vs unfused operators</div>
+                <a href="https://github.com/ghostayush/pytorch-CUDA-extension-swish"
+         target="_blank"
+         class="proj-github">
+        View GitHub →
+      </a>
+        </div>
+      </div>
+    </div>
+
+<div class="profile-pane" id="pane-fsp">
+  <div class="projects-grid">
+
+    <!-- PROJECT 01 -->
+    <div class="proj-card reveal">
+      <div class="proj-num-big">01</div>
+
+      <div class="proj-tech-row">
+        <span class="tech-chip hi">React.js</span>
+        <span class="tech-chip">Node.js</span>
+        <span class="tech-chip hi">OpenAI API</span>
+        <span class="tech-chip">MongoDB</span>
+      </div>
+
+      <div class="proj-title">AI-Powered Career Counseling App</div>
+
+<div class="proj-desc">
+  Led the frontend team at HACKCBS 6.0 by MLH to build a full-stack AI career counseling platform. Integrated LLM-based Q&A, career guidance workflows, and personalized career path recommendations. Competed against 100+ teams and finished among the Top 10 finalists. Designed responsive user interfaces and optimized application performance to ensure a smooth user experience across devices.
+</div>
+
+      <div class="proj-stat">
+        Top 10 / 100+ Teams - HACKCBS 6.0 MLH
+      </div>
+
+      <a href="https://github.com/ghostayush/Career-Sage-home"
+         target="_blank"
+         class="proj-github">
+        View GitHub →
+      </a>
+    </div>
+
+    <!-- PROJECT 02 -->
+    <div class="proj-card reveal">
+      <div class="proj-num-big">02</div>
+
+      <div class="proj-tech-row">
+        <span class="tech-chip hi">MongoDB</span>
+        <span class="tech-chip hi">Express.js</span>
+        <span class="tech-chip hi">React.js</span>
+        <span class="tech-chip hi">Node.js</span>
+      </div>
+
+      <div class="proj-title">MERN E-Commerce Platform</div>
+
+      <div class="proj-desc">
+        Built a complete full-stack e-commerce application using the MERN stack featuring user authentication, product management, shopping cart functionality, order processing, secure checkout workflows, and an admin dashboard. Implemented REST APIs, JWT authentication, and responsive UI components for a seamless shopping experience.
+      </div>
+
+      <div class="proj-stat">
+        Full Stack MERN Application - Production Ready Architecture
+      </div>
+
+      <a href="https://github.com/ghostayush/MERN-E-Shop"
+         target="_blank"
+         class="proj-github">
+        View GitHub →
+      </a>
+    </div>
+
+  </div>
+</div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="ach-section">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">05 - Recognition</div>
+      <div class="section-title">Achievements</div>
+    </div>
+    <div class="ach-list">
+      <div class="ach-item reveal">
+        <div class="ach-num-col"><div class="ach-num-txt">01</div></div>
+        <div class="ach-content">
+          <div class="ach-title">Employee of the Quarter - Collegedunia, 2026</div>
+          <div class="ach-desc">Recognized for outstanding contribution to frontend development and automation initiatives within the first year of employment.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-num-col"><div class="ach-num-txt">02</div></div>
+        <div class="ach-content">
+          <div class="ach-title">Top 10 Finalist - HACKCBS 6.0 by MLH</div>
+          <div class="ach-desc">Led the frontend team to build an AI-powered career counseling app. Finished in the top 10 out of 100+ competing teams at the MLH-backed hackathon.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-num-col"><div class="ach-num-txt">03</div></div>
+        <div class="ach-content">
+          <div class="ach-title">AMICODE 2023 - GeeksforGeeks</div>
+          <div class="ach-desc">Competed in GFG's collaborative coding event, solving 5+ problems across team rounds.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num">06 - Contact</div>
+      <div class="section-title">Get in Touch</div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-left">
+        <div class="contact-big">Let's build<br><em>something.</em></div>
+        <p class="contact-sub">Open to GPU / CUDA engineering roles, ML inference, full stack development, and anything that involves hard problems and good code. Available to relocate globally.</p>
+      </div>
+      <div class="contact-right">
+        <a href="mailto:ayushsb4451@gmail.com" class="clink">
+          <div class="clink-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <span class="clink-label">Email</span>
+          <span class="clink-value">ayushsb4451@gmail.com</span>
+          <span class="clink-arrow">→</span>
+        </a>
+        <a href="tel:+918920458083" class="clink">
+          <div class="clink-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.33h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <span class="clink-label">Phone</span>
+          <span class="clink-value">+91-8920458083</span>
+          <span class="clink-arrow">→</span>
+        </a>
+        <a href="https://github.com/ghostayush" target="_blank" class="clink">
+          <div class="clink-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          </div>
+          <span class="clink-label">GitHub</span>
+          <span class="clink-value">github.com/ghostayush</span>
+          <span class="clink-arrow">→</span>
+        </a>
+        <a href="https://linkedin.com/in/ayushsb" target="_blank" class="clink">
+          <div class="clink-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <span class="clink-label">LinkedIn</span>
+          <span class="clink-value">linkedin.com/in/ayushsb</span>
+          <span class="clink-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Ayush Singh Bhadauria</p>
+  <p>B.Tech CSE - Maharishi Dayanand University, 2025</p>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+
+// HAMBURGER
+const ham = document.getElementById('hamburger');
+const nav = document.getElementById('navLinks');
+ham.addEventListener('click', () => nav.classList.toggle('open'));
+function closeNav() { nav.classList.remove('open'); }
+
+// SKILL PANE TOGGLE
+function switchPane(id, btn) {
+  document.querySelectorAll('#pane-gpu, #pane-fs').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.skills-section .ptoggle').forEach(el => el.classList.remove('active'));
+  document.getElementById('pane-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// PROJECT PANE TOGGLE
+function switchPane2(id, btn) {
+  document.querySelectorAll('#pane-gpup, #pane-fsp').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.projects-section .ptoggle').forEach(el => el.classList.remove('active'));
+  document.getElementById('pane-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// SCROLL REVEAL
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-left').forEach(el => io.observe(el));
+const navbar = document.querySelector('nav');
+
+function updateNavbarTheme() {
+  const darkSections = document.querySelectorAll('.skills-section, .ach-section');
+
+  let isDark = false;
+
+  darkSections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+
+    if (rect.top <= 100 && rect.bottom >= 100) {
+      isDark = true;
+    }
+  });
+
+  navbar.classList.toggle('dark-nav', isDark);
+}
+
+window.addEventListener('scroll', updateNavbarTheme);
+window.addEventListener('load', updateNavbarTheme);
+</script>
+</body>
+</html>
